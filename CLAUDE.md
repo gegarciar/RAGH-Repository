@@ -9,6 +9,7 @@ This is an umbrella repo (`RAGH-Repository`) that holds independent sub-projects
 - `finanzas-app/` — Python personal-finance app (console + Streamlit dashboard) backed by SQLite. No authentication — assumes a trusted single user running it locally.
 - `finanzas-app-web/` — a fork of `finanzas-app`, identical business logic, with OIDC login (`st.login()`) added so the dashboard can be exposed on the web. Has its own git history; changes to shared logic (`models.py`, `reports.py`, `utils/graficas.py`, etc.) generally need to be applied to both projects by hand — there's no shared package between them.
 - `finanzas-importador/` — standalone tool (own git history) that converts a bank statement PDF into a CSV matching finanzas-app-web's transaction schema, with a mandatory manual-review step before export. No authentication (local-only tool by design). See its own section below.
+- `presupuesto-app/` — Streamlit dashboard (own git history, remote at `github.com/gegarciar/presupuesto-app`) for manual monthly budget capture per business unit, comparing historical years against a forecast year generated from interannual growth + monthly seasonality. Unrelated schema/domain to the finanzas-app family (P&L line items, not personal transactions) — no shared code between them.
 
 Treat each sub-project as its own working directory. When adding a new sub-project, give it its own top-level folder rather than mixing it into an existing one.
 
